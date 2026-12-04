@@ -35,6 +35,16 @@ app.get("/health", (_req, res) => {
   res.status(200).json({ ok: true });
 });
 
+// diagnostics endpoint (dev)
+app.get("/__env", (_req, res) => {
+  res.status(200).json({
+    env: process.env,
+    platform: process.env.VERCEL ? "vercel" : "local",
+    region: process.env.VERCEL_REGION || "n/a",
+    node: process.version
+  });
+});
+
 app.post("/scores", async (req, res) => {
   try {
     const { name, score } = req.body;
